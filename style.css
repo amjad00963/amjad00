@@ -1,0 +1,285 @@
+:root {
+  --bg-green: #122620;
+  --bg-card: #1b3a32;
+  --cream: #f4ebd0;
+  --gold: #d6ad60;
+  --gold-light: #e8c98a;
+  --text-dark: #1a2421;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Tajawal", sans-serif;
+  background-color: var(--bg-green);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.title-font {
+  font-family: "Amiri", serif;
+  color: var(--gold-light);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  width: 100%;
+}
+
+.subtitle {
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+}
+
+/* شاشة الهدية المغلقة */
+.gift-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 440px;
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.ribbon {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #b88a36 0%, var(--gold) 50%, #9f7529 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.3s ease, opacity 0.4s ease;
+  z-index: 2;
+}
+
+.ribbon.opened {
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+.ribbon-bow {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.ribbon-hint {
+  color: var(--text-dark);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+}
+
+/* بستان الامتنان */
+.counter {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.flowers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.flower-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 1.25rem 0.75rem;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.flower-card:hover {
+  transform: translateY(-4px);
+}
+
+.flower-card.opened {
+  background: var(--cream);
+  color: var(--text-dark);
+  border-color: var(--gold-light);
+}
+
+.flower-card .emoji {
+  font-size: 2rem;
+}
+
+.message-toast {
+  background: rgba(244, 235, 208, 0.12);
+  border-right: 4px solid var(--gold);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+
+/* مقياس المحبة */
+.meter-wrapper {
+  background: var(--bg-card);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 2rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.meter-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 6px solid var(--gold);
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  transition: transform 0.2s;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.meter-comment {
+  min-height: 2.5rem;
+  color: var(--cream);
+}
+
+/* الرسالة الشخصية */
+.letter-paper {
+  background: var(--cream);
+  color: var(--text-dark);
+  padding: 1.75rem 1.5rem;
+  border-radius: 16px;
+  border-top: 6px solid var(--gold);
+  text-align: right;
+  line-height: 1.9;
+  margin: 1.5rem 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.6s ease;
+}
+
+.signature {
+  margin-top: 1.25rem;
+  font-weight: 700;
+  color: #6b4e16;
+  text-align: left;
+}/* المسك الختامي */
+.duas-box {
+  background: var(--bg-card);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.audio-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.audio-status {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* الأزرار */
+.btn-primary,
+.btn-gold,
+.btn-outline {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-primary,
+.btn-gold {
+  background: var(--gold);
+  color: var(--text-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1.5px solid var(--gold);
+  margin-top: 1rem;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--cream);
+  opacity: 0.75;
+  text-decoration: underline;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.hidden {
+  display: none !important;
+}
