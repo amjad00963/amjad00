@@ -283,3 +283,7 @@ input[type="range"] {
 .hidden {
   display: none !important;
 }
+.ribbon {
+  touch-action: pan-y; /* أو none إذا كنت تسحب */
+  -webkit-tap-highlight-color: transparent;
+}
