@@ -237,3 +237,4 @@ if (restartBtn) {
     goToScreen("gift");
   });
 }
+document.getElementById("ribbon")?.click();
